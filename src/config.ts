@@ -46,7 +46,7 @@ export const config = {
     },
     about: {
         title: "About PriyansArt",
-        headline: "Visual storytelling through rhythm, pacing, and retention.",
+        headline: "Stories told through rhythm, pacing and retention.",
         description: "Creating edits has never felt like a job to me; it's how I process stories, rhythm, and retention. I turn raw footage into engaging visual experiences, from fast-paced short-form edits and podcast highlights to long-form storytelling, motion graphics, and AI-assisted films. Every cut, transition, and visual detail should serve the story.",
         philosophy: "Whether engineering hook retention for high-velocity shorts or shaping documentary-level narrative depth for long-form films, the goal is always the same: keep viewers captivated from the first frame to the last."
     },
@@ -371,15 +371,15 @@ export const config = {
 
     skills: {
         develop: {
-            title: "VIDEO EDITING",
-            description: "High-retention pacing & viral visual engineering",
-            details: "Mastering the rhythm of every frame. From fast-paced gym edits and viral Shorts to full-length documentary storytelling, using Premiere Pro and DaVinci Resolve.",
+            title: "Video editing",
+            description: "Pacing, hooks and retention",
+            details: "The rhythm of every frame, from fast gym edits and Shorts to full-length documentary storytelling, cut in Premiere Pro and DaVinci Resolve.",
             tools: ["Premiere Pro", "DaVinci Resolve", "Sound Design", "Color Grading", "Pacing", "Hooks", "Multi-Cam", "Retention"]
         },
         design: {
-            title: "MOTION & AI FILM",
-            description: "Kinetic typography, visual VFX & GenAI cinematography",
-            details: "Bringing concepts into dynamic motion with After Effects, Blender, Spline, and next-gen AI video models (Runway, Kling, Midjourney) for high-impact visual alchemy.",
+            title: "Motion and AI film",
+            description: "Kinetic type, VFX and generative footage",
+            details: "Concepts turned into motion with After Effects, Blender and Spline, and AI video models like Runway, Kling and Midjourney where they serve the shot.",
             tools: ["After Effects", "Blender", "Photoshop", "Flow", "Higgsfield AI", "Kling AI", "Topaz AI", "ElevenLabs"]
         }
     }

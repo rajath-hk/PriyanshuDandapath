@@ -107,62 +107,29 @@ const Loading = ({ percent }: LoadingProps) => {
   return (
     <div
       className={`loading-screen ${isExiting ? "loading-exit" : ""}`}
-      aria-label="PriyansArt Portfolio Loading"
+      aria-label="Loading PriyansArt portfolio"
       role="progressbar"
       aria-valuenow={displayPercent}
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      {/* Dark atmospheric radial glow */}
-      <div className="loading-ambient-glow" />
-
-      {/* Minimal Top Brand Bar */}
-      <header className="loading-top-bar">
-        <div className="loading-brand-id">
-          <span className="brand-dot-pulse" />
-          <span className="brand-name">{config.developer.brandName.toUpperCase()}</span>
-        </div>
-        <div className="loading-sys-tag">
-          <span>PORTFOLIO SYSTEM</span>
-        </div>
-      </header>
-
-      {/* Centered Editorial Brand Card */}
       <div className="loading-card-center">
-        {/* Glowing Monogram Circle */}
-        <div className="loading-monogram-circle">
-          <span className="loading-monogram">{config.developer.monogram}</span>
-          <div className="monogram-glow-ring" />
-        </div>
-
-        {/* Brand Title & Role */}
-        <h1 className="loading-brand-title">
-          {config.developer.brandName}
-        </h1>
-        <p className="loading-roles-subtitle">
-          VIDEO EDITOR <span className="role-sep">•</span> MOTION DESIGNER <span className="role-sep">•</span> AI FILMMAKER
+        <p className="loading-kicker">
+          <span className="loading-rec-dot" aria-hidden="true" />
+          Slate 01 · take 01
         </p>
+        <h1 className="loading-brand-title">{config.developer.brandName}</h1>
+        <p className="loading-roles-subtitle">Video editor, motion designer and AI filmmaker</p>
 
-        {/* Precision Progress Track */}
         <div className="loading-progress-box">
           <div className="loading-track">
-            <div
-              className="loading-track-fill"
-              style={{ width: `${displayPercent}%` }}
-            />
+            <div className="loading-track-fill" style={{ transform: `scaleX(${displayPercent / 100})` }} />
           </div>
-
           <div className="loading-status-row">
             <span className="loading-status-label">
-              {isDone
-                ? "EXPERIENCE READY"
-                : displayPercent < 35
-                ? "INITIALIZING SYSTEM..."
-                : displayPercent < 75
-                ? "COMPOSITING VISUALS..."
-                : "PREPARING SCENE..."}
+              {isDone ? "Ready" : displayPercent < 50 ? "Loading footage" : "Setting up the scene"}
             </span>
-            <span className="loading-percent-value">{displayPercent}%</span>
+            <span className="loading-percent-value">{String(displayPercent).padStart(3, "0")}%</span>
           </div>
         </div>
       </div>

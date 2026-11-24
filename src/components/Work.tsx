@@ -105,6 +105,21 @@ const Work = () => {
     }
   };
 
+  // Small 3D tilt that follows the pointer over a thumbnail
+  const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty("--ry", `${(px * 8).toFixed(2)}deg`);
+    el.style.setProperty("--rx", `${(-py * 8).toFixed(2)}deg`);
+  };
+  const untilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.setProperty("--ry", "0deg");
+    e.currentTarget.style.setProperty("--rx", "0deg");
+  };
+
   const handleOpenVideo = (
     videoId: string,
     title: string,
@@ -124,21 +139,19 @@ const Work = () => {
     <section className="work-section" id="work" tabIndex={0} onKeyDown={handleKeyDown}>
       <div className="work-header-container">
         <div className="work-header-left">
-          <span className="work-section-badge">SELECTED HIGHLIGHTS</span>
-          <h2 className="work-section-title">
-            Featured <span>Reels &amp; Films</span>
-          </h2>
-          <p className="work-section-subtitle">
-            Curated showcase of high-velocity 9:16 vertical shorts and 16:9 cinematic widescreen edits.
+          <p className="section-marker">
+            <span className="reel-marker">04</span>Work
           </p>
+          <h2 className="section-title">Selected reels and films</h2>
+          <p className="section-sub">Vertical shorts at 9:16 and widescreen films at 16:9.</p>
         </div>
 
         {/* Carousel Controls */}
         <div className="work-carousel-controls">
           <div className="work-carousel-counter">
-            <span className="current-num">0{activeIndex + 1}</span>
+            <span className="current-num">{String(activeIndex + 1).padStart(2, "0")}</span>
             <span className="counter-slash">/</span>
-            <span className="total-num">0{featuredProjects.length}</span>
+            <span className="total-num">{String(featuredProjects.length).padStart(2, "0")}</span>
           </div>
 
           <div className="work-nav-buttons">
@@ -149,7 +162,7 @@ const Work = () => {
               aria-label="Previous featured video"
               data-cursor="disable"
             >
-              <MdChevronLeft size={28} />
+              <MdChevronLeft size={20} />
             </button>
             <button
               onClick={handleNext}
@@ -158,7 +171,7 @@ const Work = () => {
               aria-label="Next featured video"
               data-cursor="disable"
             >
-              <MdChevronRight size={28} />
+              <MdChevronRight size={20} />
             </button>
           </div>
         </div>
@@ -184,14 +197,6 @@ const Work = () => {
               className={`work-carousel-card ${isPortrait ? "card-portrait" : "card-landscape"}`}
               key={project.id}
             >
-              <div className="card-top-meta">
-                <span className="card-index-pill">0{index + 1}</span>
-                <span className="card-subcat-badge">{project.subCategory}</span>
-                <span className={`card-aspect-pill ${isPortrait ? "aspect-portrait" : "aspect-landscape"}`}>
-                  {project.aspectRatio}
-                </span>
-              </div>
-
               {/* Media Preview Box */}
               <div
                 className={`card-media-box ${isPortrait ? "media-ratio-9-16" : "media-ratio-16-9"}`}
@@ -204,6 +209,14 @@ const Work = () => {
                 tabIndex={hasVideo ? 0 : undefined}
                 aria-label={hasVideo ? `Play ${project.title}` : project.title}
                 data-cursor={hasVideo ? "pointer" : "default"}
+                onPointerMove={tilt}
+                onPointerLeave={untilt}
+                onKeyDown={(e) => {
+                  if (hasVideo && videoId && (e.key === "Enter" || e.key === " ")) {
+                    e.preventDefault();
+                    handleOpenVideo(videoId, project.title, project.subCategory, project.aspectRatio);
+                  }
+                }}
               >
                 {thumb ? (
                   <img
@@ -224,25 +237,28 @@ const Work = () => {
                       <div className="placeholder-icon-ring">
                         {hasVideo ? <MdPlayArrow size={26} /> : <MdVideocam size={24} />}
                       </div>
-                      <span className="placeholder-status">
-                        {hasVideo ? "READY TO PLAY" : "AWAITING VIDEO LINK"}
-                      </span>
-                      <span className="placeholder-slot-label">FEATURED SLOT 0{index + 1}</span>
+                      <span className="placeholder-status">{hasVideo ? "Ready to play" : "Video coming soon"}</span>
                     </div>
                   </div>
                 )}
 
                 {hasVideo && (
                   <div className="card-play-hover-overlay">
-                    <div className="play-ring">
-                      <MdPlayArrow size={34} />
-                    </div>
+                    <span className="play-chip">
+                      <MdPlayArrow size={18} />
+                      Play
+                    </span>
                   </div>
                 )}
               </div>
 
               {/* Card Footer Details */}
               <div className="card-info-box">
+                <p className="card-top-meta">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span>{project.subCategory}</span>
+                  <span className="card-aspect">{project.aspectRatio}</span>
+                </p>
                 <h3 className="card-project-title">{project.title}</h3>
                 <p className="card-project-desc">{project.description}</p>
                 <div className="card-tags-row">
@@ -260,34 +276,26 @@ const Work = () => {
         {/* 6th Slot: End Card linking to /myworks */}
         <div className="work-carousel-card work-carousel-cta-card">
           <div className="cta-card-content">
-            <span className="cta-card-badge">FULL PORTFOLIO</span>
-            <h3>Explore All 16 Works</h3>
+            <span className="cta-card-badge">Full portfolio</span>
+            <h3>All 16 works</h3>
             <p>
-              Browse all 7 creative subcategories spanning viral short-form retention, docu-style essays, music videos, and SaaS motion.
+              Seven categories: talking head, fast-paced edits, podcast highlights, case studies, SaaS, music videos and podcasts.
             </p>
             <div className="cta-metrics">
               <div className="metric-item">
                 <span className="metric-number">11</span>
-                <span className="metric-label">Short Form (9:16)</span>
+                <span className="metric-label">Short form, 9:16</span>
               </div>
               <div className="metric-item">
-                <span className="metric-number">05</span>
-                <span className="metric-label">Long Form (16:9)</span>
+                <span className="metric-number">5</span>
+                <span className="metric-label">Long form, 16:9</span>
               </div>
             </div>
             <Link to="/myworks" className="cta-gallery-btn" data-cursor="disable">
-              Open Bento Gallery <MdArrowOutward />
+              Open the gallery <MdArrowOutward size={16} />
             </Link>
           </div>
         </div>
-      </div>
-
-      {/* Direct Bottom Gallery Link */}
-      <div className="work-bottom-cta">
-        <Link to="/myworks" className="work-bottom-link" data-cursor="disable">
-          <span>View Complete 16-Project Bento Gallery</span>
-          <MdArrowOutward size={18} />
-        </Link>
       </div>
 
       {/* Video Modal Player */}

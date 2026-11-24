@@ -7,7 +7,7 @@ const CallToAction = () => {
     <div className="cta-section">
       <div className="cta-buttons">
         <Link to="/myworks" className="cta-btn cta-btn-play" data-cursor="disable">
-          Explore All 16 Works →
+          See all 16 works
         </Link>
         
         <a 
@@ -15,7 +15,7 @@ const CallToAction = () => {
           className="cta-btn cta-btn-hire"
           data-cursor="disable"
         >
-          Let's Talk →
+          Start a project
         </a>
       </div>
     </div>

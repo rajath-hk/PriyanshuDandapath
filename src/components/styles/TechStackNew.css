@@ -1,220 +1,141 @@
 /* =========================================================================
-   CREATIVE SUITE & AI TOOLS — DARK STUDIO CATEGORY GRID
+   Tools · four columns of the pipeline, logos are the only colour
    ========================================================================= */
 
 .techstack-section {
-  width: 100%;
   position: relative;
-  background: radial-gradient(circle at 50% 0%, rgba(56, 43, 255, 0.12) 0%, rgba(118, 84, 255, 0.06) 40%, rgba(255, 59, 53, 0.02) 65%, #050407 85%);
-  padding: 100px clamp(16px, 4vw, 48px) 90px clamp(16px, 4vw, 48px);
-  box-sizing: border-box;
   z-index: 10;
-  border-top: 1px solid rgba(118, 84, 255, 0.12);
-}
-
-.techstack-container {
-  max-width: var(--cMaxWidth);
-  margin: 0 auto;
-}
-
-/* Header */
-.techstack-header {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto 56px auto;
-}
-
-.techstack-badge {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--color-ultraviolet, #7654ff);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.techstack-header h2 {
-  font-size: clamp(32px, 4vw, 54px);
-  line-height: 1.15;
-  font-weight: 600;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  margin: 0 0 14px 0;
-}
-
-.techstack-sub {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-secondary, #aaa2b8);
-  margin: 0;
-}
-
-/* 4-Category Studio Grid */
-.techstack-categories-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(14px, 1.8vw, 24px);
+  width: 100%;
   max-width: 1440px;
   margin: 0 auto;
+  padding: 96px clamp(24px, 5vw, 80px);
+  background: var(--surface-page);
 }
 
-@media screen and (max-width: 1240px) {
-  .techstack-categories-grid {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 860px;
-    margin: 0 auto;
-    gap: 24px;
-  }
+.techstack-header {
+  margin-bottom: 48px;
 }
 
-@media screen and (max-width: 768px) {
-  .techstack-categories-grid {
-    grid-template-columns: 1fr;
-    max-width: 520px;
-    margin: 0 auto;
-    gap: 20px;
-  }
+.techstack-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline-strong);
 }
 
-@media screen and (max-width: 640px) {
-  .techstack-section {
-    padding-top: 60px;
-    padding-bottom: 60px;
-  }
-
-  .techstack-categories-grid {
-    gap: 16px;
-  }
-
-  .techstack-category-card {
-    padding: 18px 14px;
-  }
-
-  .tool-badge-item {
-    padding: 8px 10px;
-    gap: 10px;
-  }
-}
-
-/* Category Card */
 .techstack-category-card {
-  background: rgba(13, 10, 18, 0.88);
-  border: 1px solid rgba(118, 84, 255, 0.2);
-  border-radius: 20px;
-  padding: 24px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 24px 24px 24px 0;
 }
 
-.techstack-category-card:hover {
-  border-color: rgba(118, 84, 255, 0.5);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(118, 84, 255, 0.22), 0 0 10px rgba(255, 59, 53, 0.1);
-  transform: translateY(-3px);
+.techstack-category-card + .techstack-category-card {
+  padding-left: 24px;
+  border-left: 1px solid var(--hairline);
 }
 
 .category-card-header {
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(118, 84, 255, 0.12);
-}
-
-.category-badge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--color-ultraviolet, #7654ff);
-  text-transform: uppercase;
-  display: inline-block;
-  margin-bottom: 4px;
+  margin-bottom: 16px;
 }
 
 .category-title {
-  font-size: 20px;
-  font-weight: 600;
-  color: #f4f0fa;
   margin: 0;
-  letter-spacing: -0.01em;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
-/* Tools List inside Card */
 .category-tools-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 4px;
 }
 
 .tool-badge-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(118, 84, 255, 0.1);
-  text-decoration: none;
-  transition: all 0.25s ease;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px;
+  margin-left: -8px;
+  border-radius: var(--radius-control);
+  transition: background-color var(--dur-fast) var(--ease);
 }
 
 .tool-badge-item:hover {
-  background: rgba(118, 84, 255, 0.14);
-  border-color: rgba(118, 84, 255, 0.42);
-  box-shadow: 0 0 16px rgba(118, 84, 255, 0.2);
-  transform: translateX(4px);
+  background: var(--surface-card);
 }
 
 .tool-icon-wrapper {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 8px;
-  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
 }
 
 .tool-icon-img {
-  width: 100%;
-  height: 100%;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
 }
 
 .tool-text-meta {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  min-width: 0;
 }
 
 .tool-item-name {
   font-size: 14px;
-  font-weight: 600;
-  color: #eae5ec;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  letter-spacing: -0.01em;
-}
-
-.tool-badge-item:hover .tool-item-name {
-  color: #ffffff;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
 .tool-item-role {
-  font-size: 11px;
-  color: #8b8098;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
 }
 
 .tool-badge-item:hover .tool-item-role {
-  color: var(--accentColor, #c2a4ff);
+  color: var(--text-secondary);
+}
+
+@media screen and (max-width: 1100px) {
+  .techstack-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .techstack-category-card:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .techstack-category-card:nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .techstack-section {
+    padding: 64px 20px;
+  }
+
+  .techstack-categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .techstack-category-card,
+  .techstack-category-card + .techstack-category-card {
+    padding: 20px 0;
+    border-left: none;
+  }
+
+  .techstack-category-card + .techstack-category-card {
+    border-top: 1px solid var(--hairline);
+  }
 }

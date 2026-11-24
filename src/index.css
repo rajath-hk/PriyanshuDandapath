@@ -1,66 +1,63 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap");
 
 :root {
   font-family: "Geist", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
   line-height: 1.5;
-  scroll-behavior: smooth;
   color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
 
   /* =========================================================================
-     PRIYANSART DESIGN TOKENS — EXPERIMENTAL CINEMATIC THEME
+     PRIYANSART TOKENS · edit suite at night
+     Graphite surfaces, warm off-white text, one accent: REC red.
      ========================================================================= */
+  --surface-deep: #0e0e0f;
+  --surface-page: #121213;
+  --surface-card: #19191b;
+  --surface-raised: #222224;
+  --hairline: rgba(237, 233, 226, 0.08);
+  --hairline-strong: rgba(237, 233, 226, 0.14);
 
-  /* Background Palette */
-  --bg-base: #050407;
-  --bg-secondary: #0b0910;
-  --bg-card: rgba(13, 10, 18, 0.82);
-  --bg-card-hover: rgba(22, 16, 32, 0.94);
-  --bg-card-solid: #0d0a13;
+  --text-primary: #edeae4;
+  --text-secondary: #a6a39d;
+  --text-muted: #85827c;
 
-  /* Primary Electric & Ultraviolet Spectrum */
-  --color-electric-blue: #382bff;
-  --color-ultraviolet: #7654ff;
-  --color-soft-lavender: #c3a0ff;
-  --color-icy-blue: #e8f0ff;
+  --accent: #ff4a3d;
+  --accent-ink: #ff6a5f;
 
-  /* Chromatic Fire Accents */
-  --color-chromatic-red: #ff3b35;
-  --color-hot-orange: #ff7147;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 200ms;
+  --dur-enter: 420ms;
 
-  /* Text Typography Colors */
-  --text-primary: #f4f0fa;
-  --text-secondary: #aaa2b8;
-  --text-muted: #726b80;
+  --radius-sm: 6px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
 
-  /* Borders & Strokes */
-  --border-subtle: rgba(118, 84, 255, 0.18);
-  --border-active: rgba(195, 160, 255, 0.48);
-  --border-chromatic: linear-gradient(135deg, rgba(56, 43, 255, 0.5), rgba(255, 59, 53, 0.35));
-
-  /* Gradients */
-  --gradient-electric-uv: linear-gradient(135deg, var(--color-electric-blue) 0%, var(--color-ultraviolet) 55%, var(--color-soft-lavender) 100%);
-  --gradient-chromatic: linear-gradient(135deg, #382bff 0%, #7654ff 55%, #ff5738 100%);
-  --gradient-btn-primary: linear-gradient(135deg, #382bff 0%, #7654ff 60%, #ff5738 100%);
-
-  /* Atmospheric Glows & Shadows */
-  --glow-electric: 0 0 35px rgba(56, 43, 255, 0.4);
-  --glow-ultraviolet: 0 0 32px rgba(118, 84, 255, 0.45);
-  --glow-chromatic: 0 0 32px rgba(118, 84, 255, 0.4), 0 0 16px rgba(255, 59, 53, 0.25);
-  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(118, 84, 255, 0.08);
-  --shadow-card-hover: 0 22px 50px rgba(0, 0, 0, 0.8), 0 0 32px rgba(118, 84, 255, 0.25), 0 0 12px rgba(255, 113, 71, 0.15);
-
-  /* Compatibility Mapping */
-  --accentColor: var(--color-soft-lavender);
-  --backgroundColor: var(--bg-base);
+  /* Legacy names mapped onto the new ramp so older rules stay consistent */
+  --bg-base: var(--surface-page);
+  --bg-secondary: var(--surface-deep);
+  --bg-card: var(--surface-card);
+  --bg-card-hover: var(--surface-raised);
+  --bg-card-solid: var(--surface-card);
+  --color-electric-blue: var(--text-muted);
+  --color-ultraviolet: var(--text-muted);
+  --color-soft-lavender: var(--text-primary);
+  --color-icy-blue: var(--text-primary);
+  --color-chromatic-red: var(--accent);
+  --color-hot-orange: var(--accent);
+  --border-subtle: var(--hairline);
+  --border-active: var(--hairline-strong);
+  --accentColor: var(--text-primary);
+  --backgroundColor: var(--surface-page);
   --vh: 100vh;
   --vh: 100svh;
 }
@@ -104,19 +101,6 @@ body.loading {
   overflow: hidden;
 }
 
-/* Analog Film Grain Texture Overlay */
-.film-grain-overlay {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 160px 160px;
-}
 
 /* Allow scrolling on mobile */
 @media only screen and (max-width: 768px) {
@@ -145,12 +129,26 @@ a {
 }
 
 a:hover {
-  color: var(--color-soft-lavender);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.reel-marker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 main {
   opacity: 1;
-  transition: 0.3s;
+  transition: opacity 0.3s var(--ease);
 }
 
 .main-content {
@@ -214,7 +212,7 @@ main {
 
 /* Custom Scrollbar & Selection */
 ::selection {
-  background: rgba(118, 84, 255, 0.35);
+  background: rgba(255, 74, 61, 0.35);
   color: #ffffff;
 }
 
@@ -223,15 +221,78 @@ main {
 }
 
 ::-webkit-scrollbar-track {
-  background: #050407;
+  background: var(--surface-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(118, 84, 255, 0.25);
+  background: rgba(237, 233, 226, 0.14);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(118, 84, 255, 0.5);
+  background: rgba(237, 233, 226, 0.26);
+}
+
+
+/* =========================================================================
+   Shared section header: reel marker, title, one line of context
+   ========================================================================= */
+.section-head {
+  max-width: 560px;
+}
+
+.section-marker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.section-marker .reel-marker {
+  padding: 2px 6px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.2vw, 60px);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.section-sub {
+  margin: 16px 0 0;
+  max-width: 32rem;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--text-secondary);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+@media only screen and (max-width: 768px) {
+  .section-sub {
+    font-size: 15px;
+    line-height: 24px;
+  }
 }
 

@@ -15,24 +15,24 @@ interface ToolCategory {
 
 const toolCategories: ToolCategory[] = [
   {
-    category: "Editing & Color",
+    category: "Editing and color",
     badge: "POST-PRODUCTION",
     tools: [
       {
         name: "Adobe Premiere Pro",
-        role: "Rhythm & Pacing",
+        role: "Rhythm and pacing",
         icon: "/images/tools/premiere.svg",
         url: "https://www.adobe.com/products/premiere.html",
       },
       {
         name: "DaVinci Resolve",
-        role: "Color Grading & Mix",
+        role: "Color grading and mix",
         icon: "/images/tools/davinci.png",
         url: "https://www.blackmagicdesign.com/products/davinciresolve",
       },
       {
         name: "CapCut",
-        role: "Short-Form Editing",
+        role: "Short-form editing",
         icon: "/images/tools/capcut.svg",
         url: "https://www.capcut.com",
       },
@@ -44,25 +44,25 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "Adobe After Effects",
-        role: "Motion Graphics & Animation",
+        role: "Motion graphics and animation",
         icon: "/images/tools/aftereffects.svg",
         url: "https://www.adobe.com/products/aftereffects.html",
       },
       {
         name: "Blender",
-        role: "3D Modeling & Animation",
+        role: "3D modeling and animation",
         icon: "/images/tools/blender.svg",
         url: "https://www.blender.org",
       },
       {
         name: "Duik Angela",
-        role: "Character Rigging & Animation",
+        role: "Character rigging and animation",
         icon: "/images/tools/duik.svg",
         url: "https://rxlaboratory.org/tools/duik-angela/",
       },
       {
         name: "Adobe Illustrator",
-        role: "Vector Assets & Design",
+        role: "Vector assets and design",
         icon: "/images/tools/illustrator.svg",
         url: "https://www.adobe.com/products/illustrator.html",
       },
@@ -74,31 +74,31 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "Flow",
-        role: "Generative Video & Prompts",
+        role: "Generative video and prompts",
         icon: "/images/tools/flow.svg",
         url: "https://labs.google/flow",
       },
       {
         name: "Higgsfield AI",
-        role: "Character & World Motion",
+        role: "Character and world motion",
         icon: "/images/tools/higgsfield.png",
         url: "https://higgsfield.ai",
       },
       {
         name: "Kling AI",
-        role: "Realistic Motion Control",
+        role: "Realistic motion control",
         icon: "/images/tools/kling.svg",
         url: "https://klingai.com",
       },
       {
         name: "Adobe Photoshop",
-        role: "Generative Fill & Concepts",
+        role: "Generative fill and concepts",
         icon: "/images/tools/photoshop.svg",
         url: "https://www.adobe.com/products/photoshop.html",
       },
       {
         name: "ElevenLabs",
-        role: "Voice & Sound FX",
+        role: "Voice and sound FX",
         icon: "/images/tools/elevenlabs.svg",
         url: "https://elevenlabs.io",
       },
@@ -110,19 +110,19 @@ const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: "Adobe Illustrator",
-        role: "Vectors & Brand Marks",
+        role: "Vectors and brand marks",
         icon: "/images/tools/illustrator.svg",
         url: "https://www.adobe.com/products/illustrator.html",
       },
       {
         name: "Adobe Photoshop",
-        role: "Thumbnails & Matte",
+        role: "Thumbnails and matte",
         icon: "/images/tools/photoshop.svg",
         url: "https://www.adobe.com/products/photoshop.html",
       },
       {
         name: "Procreate",
-        role: "Digital Illustration & Art",
+        role: "Digital illustration and art",
         icon: "/images/tools/procreate.png",
         url: "https://procreate.com",
       },
@@ -135,11 +135,13 @@ const TechStackNew = () => {
     <section className="techstack-section" id="tools">
       <div className="techstack-container">
         {/* Section Header */}
-        <div className="techstack-header">
-          <span className="techstack-badge">SOFTWARE &amp; WORKFLOWS</span>
-          <h2>Creative Suite &amp; AI Tools</h2>
-          <p className="techstack-sub">
-            Industry-standard post-production, motion graphics, and generative AI pipelines engineered for premium cinematic delivery.
+        <div className="techstack-header section-head">
+          <p className="section-marker">
+            <span className="reel-marker">05</span>Tools
+          </p>
+          <h2 className="section-title">The kit behind the cut</h2>
+          <p className="section-sub">
+            Post-production, motion graphics and generative video, grouped by where they sit in the pipeline.
           </p>
         </div>
 
@@ -148,7 +150,6 @@ const TechStackNew = () => {
           {toolCategories.map((cat, idx) => (
             <div key={idx} className="techstack-category-card">
               <div className="category-card-header">
-                <span className="category-badge">{cat.badge}</span>
                 <h3 className="category-title">{cat.category}</h3>
               </div>
 

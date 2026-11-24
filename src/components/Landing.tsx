@@ -4,42 +4,41 @@ import { config } from "../config";
 
 const Landing = ({ children }: PropsWithChildren) => {
   return (
-    <>
-      <div className="landing-section" id="landingDiv">
-        <div className="landing-circle1"></div>
-        <div className="landing-circle2"></div>
-        <div className="landing-container">
-          <div className="landing-intro">
-            <h2>Hello! I'm</h2>
-            <h1>
-              <span className="hero-name-row">PRIYANSHU</span>
-              <span className="hero-name-row">DANDAPATH</span>
-            </h1>
-          </div>
-          <div className="landing-info">
-            <h3>Creative</h3>
-            <h2 className="landing-info-h2">
-              <div className="landing-h2-1">Video Editor</div>
-            </h2>
-            <h2>
-              <div className="landing-h2-info">Motion Designer &amp; AI Filmmaker</div>
-            </h2>
-            <p className="hero-tagline">
-              {config.developer.tagline}
-            </p>
-            <div className="hero-cta-group">
-              <a href="#work" className="hero-cta-btn hero-cta-primary" data-cursor="disable">
-                EXPLORE MY WORK
-              </a>
-              <a href={`mailto:${config.social.email}`} className="hero-cta-btn hero-cta-secondary" data-cursor="disable">
-                LET'S TALK
-              </a>
-            </div>
+    <section className="landing-section" id="landingDiv">
+      <div className="landing-container">
+        <div className="landing-copy">
+          <p className="landing-kicker">
+            <span className="reel-marker">00</span>
+            {config.social.location.split(",")[0]}, India · {config.social.availability.toLowerCase()}
+          </p>
+          <h1 className="landing-title">
+            <span className="hero-name-row">Priyanshu</span>
+            <span className="hero-name-row">Dandapath</span>
+          </h1>
+          <p className="landing-roles">Video editor, motion designer and AI filmmaker</p>
+          <p className="hero-tagline">
+            Short-form, long-form and AI-assisted films cut so people stop scrolling and keep
+            watching to the last frame.
+          </p>
+          <div className="hero-cta-group">
+            <a href="#work" className="hero-cta-btn hero-cta-primary" data-cursor="disable">
+              See the work
+            </a>
+            <a
+              href={`mailto:${config.social.email}`}
+              className="hero-cta-btn hero-cta-secondary"
+              data-cursor="disable"
+            >
+              Start a project
+            </a>
           </div>
         </div>
-        {children}
+        <p className="landing-hint" aria-hidden="true">
+          <span className="hint-key">Click</span> anywhere to slate a take
+        </p>
       </div>
-    </>
+      {children}
+    </section>
   );
 };
 

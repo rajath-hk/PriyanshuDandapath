@@ -21,15 +21,15 @@ const Contact = () => {
 
     contactTimeline.fromTo(
       ".contact-header-block",
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }
     );
 
     contactTimeline.fromTo(
       ".contact-card-box",
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.6, stagger: 0.12, ease: "power3.out" },
-      "-=0.4"
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "expo.out" },
+      "-=0.25"
     );
 
     return () => {
@@ -40,49 +40,48 @@ const Contact = () => {
   return (
     <footer className="contact-section" id="contact">
       <div className="contact-container">
-        {/* Contact Invitation Header */}
         <div className="contact-header-block">
-          <span className="contact-eyebrow">START A PROJECT</span>
-          <h2 className="contact-title">
-            Let's Build Something <span>Exceptional</span>
-          </h2>
-          <p className="contact-invitation">
-            Have an upcoming YouTube channel, brand campaign, motion design, or high-velocity short-form project? Let's bring your vision to life.
+          <p className="section-marker">
+            <span className="reel-marker">06</span>Contact
           </p>
-
-          {/* Big Direct Email CTA Button */}
+          <h2 className="contact-title">Send the footage. I'll find the story.</h2>
+          <p className="contact-invitation">
+            YouTube channels, brand campaigns, motion design and short-form series, edited remotely for
+            clients anywhere.
+          </p>
           <div className="contact-primary-cta">
             <a
               href={`mailto:${config.social.email}`}
               className="contact-email-btn"
               data-cursor="disable"
-              title="Send email to Priyanshu"
+              title="Email Priyanshu"
             >
-              <MdEmail size={22} />
+              <MdEmail size={18} />
               <span>{config.social.email}</span>
-              <MdArrowOutward size={20} className="cta-arrow" />
+              <MdArrowOutward size={16} className="cta-arrow" />
             </a>
           </div>
         </div>
 
-        {/* Contact Information & Verified Socials Grid */}
         <div className="contact-grid">
-          {/* Card 1: Location & Availability */}
           <div className="contact-card-box">
-            <h4 className="card-heading">Availability &amp; Location</h4>
+            <h4 className="card-heading">Availability</h4>
             <div className="contact-status-item">
-              <span className="status-indicator"></span>
+              <span className="status-indicator" aria-hidden="true"></span>
               <span className="status-text">{config.social.availability}</span>
             </div>
+          </div>
+
+          <div className="contact-card-box">
+            <h4 className="card-heading">Based in</h4>
             <div className="contact-location-item">
-              <MdLocationOn size={18} className="loc-icon" />
+              <MdLocationOn size={16} className="loc-icon" />
               <span>{config.social.location}</span>
             </div>
           </div>
 
-          {/* Card 2: Verified Social Profiles */}
           <div className="contact-card-box">
-            <h4 className="card-heading">Verified Social Profiles</h4>
+            <h4 className="card-heading">Elsewhere</h4>
             <div className="contact-social-pills">
               {config.social.instagram && (
                 <a
@@ -92,9 +91,9 @@ const Contact = () => {
                   className="social-pill-link"
                   data-cursor="disable"
                 >
-                  <FaInstagram size={17} />
+                  <FaInstagram size={16} />
                   <span>Instagram</span>
-                  <MdArrowOutward size={15} />
+                  <MdArrowOutward size={14} />
                 </a>
               )}
               {config.social.linkedin && (
@@ -105,21 +104,12 @@ const Contact = () => {
                   className="social-pill-link"
                   data-cursor="disable"
                 >
-                  <FaLinkedinIn size={17} />
+                  <FaLinkedinIn size={16} />
                   <span>LinkedIn</span>
-                  <MdArrowOutward size={15} />
+                  <MdArrowOutward size={14} />
                 </a>
               )}
             </div>
-          </div>
-
-          {/* Card 3: Creative Identity & Monogram */}
-          <div className="contact-card-box">
-            <h4 className="card-heading">Creative Brand</h4>
-            <p className="contact-brand-statement">
-              Visual storytelling through rhythm, pacing, and retention. Engineered for high-retention engagement.
-            </p>
-            <span className="contact-brand-name">{config.developer.brandName}</span>
           </div>
         </div>
 
@@ -128,12 +118,12 @@ const Contact = () => {
           <div className="footer-copyright">
             <MdCopyright size={16} />
             <span>
-              {new Date().getFullYear()} {config.developer.fullName} ({config.developer.brandName}). All rights reserved.
+              {new Date().getFullYear()} {config.developer.fullName}, {config.developer.brandName}
             </span>
           </div>
           <div className="footer-attribution">
             <span>
-              Core 3D experience based on open-source template by Redoyanul Haque (MIT License).
+              Site built on an open-source template by Redoyanul Haque, MIT license
             </span>
           </div>
         </div>

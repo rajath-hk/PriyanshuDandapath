@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
+import Timecode from "./Timecode";
 import { gsap } from "gsap";
 import Lenis from "lenis";
 import { config } from "../config";
@@ -40,7 +41,7 @@ const Navbar = () => {
     gsap.ticker.lagSmoothing(0);
 
     // Handle navigation links on desktop
-    const links = document.querySelectorAll(".header ul a");
+    const links = document.querySelectorAll(".header ul a[data-href]");
     const onLinkClick = (e: Event) => {
       if (window.innerWidth > 1024) {
         e.preventDefault();
@@ -131,42 +132,41 @@ const Navbar = () => {
   return (
     <>
       <header className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable" title="PriyansArt Home">
-          {config.developer.monogram}
-        </a>
-        <a
-          href={`mailto:${config.social.email}`}
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          {config.social.email}
-        </a>
+        <div className="header-left">
+          <a href="/#" className="navbar-title" data-cursor="disable" title="PriyansArt home">
+            {config.developer.brandName}
+          </a>
+          <span className="navbar-rec" aria-label="Recording timecode">
+            <span className="rec-dot" aria-hidden="true" />
+            <span className="rec-label">REC</span>
+            <Timecode className="rec-time" />
+          </span>
+        </div>
 
-        {/* Desktop Links (Preserved exactly) */}
         <ul>
           <li>
             <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
+              <HoverLinks text="About" />
             </a>
           </li>
           <li>
             <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
+              <HoverLinks text="Work" />
             </a>
           </li>
           <li>
             <a data-href="#tools" href="#tools">
-              <HoverLinks text="TOOLS" />
+              <HoverLinks text="Tools" />
             </a>
           </li>
           <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
+            <a data-href="#contact" href="#contact" className="nav-cta">
+              Contact
             </a>
           </li>
         </ul>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile menu button */}
         <button
           className={`mobile-menu-btn ${mobileMenuOpen ? "active" : ""}`}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -211,7 +211,7 @@ const Navbar = () => {
               }}
             >
               <span className="mobile-nav-num">01</span>
-              <span className="mobile-nav-label">ABOUT</span>
+              <span className="mobile-nav-label">About</span>
             </a>
             <a
               href="#work"
@@ -222,7 +222,7 @@ const Navbar = () => {
               }}
             >
               <span className="mobile-nav-num">02</span>
-              <span className="mobile-nav-label">WORK</span>
+              <span className="mobile-nav-label">Work</span>
             </a>
             <a
               href="#tools"
@@ -233,7 +233,7 @@ const Navbar = () => {
               }}
             >
               <span className="mobile-nav-num">03</span>
-              <span className="mobile-nav-label">TOOLS</span>
+              <span className="mobile-nav-label">Tools</span>
             </a>
             <a
               href="#contact"
@@ -244,7 +244,7 @@ const Navbar = () => {
               }}
             >
               <span className="mobile-nav-num">04</span>
-              <span className="mobile-nav-label">CONTACT</span>
+              <span className="mobile-nav-label">Contact</span>
             </a>
             <Link
               to="/myworks"
@@ -252,7 +252,7 @@ const Navbar = () => {
               onClick={() => setMobileMenuOpen(false)}
             >
               <span className="mobile-nav-num">05</span>
-              <span className="mobile-nav-label">ALL 16 WORKS</span>
+              <span className="mobile-nav-label">All 16 works</span>
               <MdArrowOutward size={18} className="highlight-arrow" />
             </Link>
           </nav>

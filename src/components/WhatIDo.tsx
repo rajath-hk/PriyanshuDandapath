@@ -37,14 +37,16 @@ const WhatIDo = () => {
 
   return (
     <div className="whatIDO" id="what-i-do">
-      {/* Left Section Heading */}
       <div className="what-box">
-        <h2 className="title">
-          W<span className="hat-h2">HAT</span>
-          <div>
-            &nbsp;I<span className="do-h2"> DO</span>
-          </div>
-        </h2>
+        <div className="section-head">
+          <p className="section-marker">
+            <span className="reel-marker">02</span>What I do
+          </p>
+          <h2 className="section-title">Two crafts, one timeline</h2>
+          <p className="section-sub">
+            Editing decides what people feel. Motion and AI film decide what they remember.
+          </p>
+        </div>
       </div>
 
       {/* Right Service Cards Container */}
@@ -61,12 +63,10 @@ const WhatIDo = () => {
                 tabIndex={0}
                 role="button"
                 aria-expanded={isExpanded}
-                aria-label={`${card.title} - Click to toggle tool details`}
+                aria-label={`${card.title}, show tools`}
                 data-cursor="pointer"
               >
-                {/* 4 Corner Sci-Fi Brackets */}
-                <div className="what-corner"></div>
-
+                <span className="what-index">{String(index + 1).padStart(2, "0")}</span>
                 {/* Card Content Block */}
                 <div className="what-content-in">
                   <h3 className="what-card-title">{card.title}</h3>
@@ -79,7 +79,7 @@ const WhatIDo = () => {
                       isExpanded ? "drawer-open" : ""
                     }`}
                   >
-                    <h5 className="what-skills-heading">Skillset &amp; Tools</h5>
+                    <h5 className="what-skills-heading">Tools and skills</h5>
                     <div className="what-content-flex">
                       {card.tools.map((tool, tIdx) => (
                         <span key={tIdx} className="what-tags">
@@ -92,7 +92,7 @@ const WhatIDo = () => {
                   {/* Bottom Toggle Bar with Animated Arrow */}
                   <div className="what-card-bottom">
                     <span className="what-toggle-label">
-                      {isExpanded ? "Hide Skillset" : "View Skillset & Tools"}
+                      {isExpanded ? "Hide tools" : "Show tools"}
                     </span>
                     <div
                       className={`what-arrow-btn ${
@@ -100,7 +100,7 @@ const WhatIDo = () => {
                       }`}
                       aria-hidden="true"
                     >
-                      <MdExpandMore size={20} />
+                      <MdExpandMore size={18} />
                     </div>
                   </div>
                 </div>

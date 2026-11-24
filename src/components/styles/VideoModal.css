@@ -2,7 +2,7 @@
 .video-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 4, 7, 0.92);
+  background: rgba(25, 25, 27, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   z-index: 99999;
@@ -25,10 +25,10 @@
 .video-modal-content {
   width: 100%;
   background: #0d0a12;
-  border: 1px solid rgba(118, 84, 255, 0.28);
+  border: 1px solid rgba(237, 233, 226, 0.13);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 50px rgba(118, 84, 255, 0.2), 0 0 20px rgba(255, 59, 53, 0.15);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
   animation: modalScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   display: flex;
   flex-direction: column;
@@ -58,7 +58,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 20px;
-  border-bottom: 1px solid rgba(118, 84, 255, 0.16);
+  border-bottom: 1px solid rgba(237, 233, 226, 0.07);
   background: #110d18;
   flex-shrink: 0;
 }
@@ -74,17 +74,17 @@
 .video-modal-tag {
   display: inline-block;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-soft-lavender, #c3a0ff);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-soft-lavender, #edeae4);
 }
 
 .video-modal-title {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  color: #f4f0fa;
+  color: #edeae4;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -92,8 +92,8 @@
 
 .video-modal-close {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(118, 84, 255, 0.2);
-  color: #f4f0fa;
+  border: 1px solid rgba(237, 233, 226, 0.09);
+  color: #edeae4;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -101,16 +101,16 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), opacity 0.18s var(--ease), transform 0.18s var(--ease);
   flex-shrink: 0;
 }
 
 .video-modal-close:hover {
-  background: linear-gradient(135deg, #382bff 0%, #7654ff 100%);
+  background: #2a2a2d;
   color: #ffffff;
   transform: rotate(90deg);
-  box-shadow: 0 0 16px rgba(118, 84, 255, 0.6);
-  border-color: rgba(195, 160, 255, 0.5);
+  box-shadow: none;
+  border-color: rgba(237, 233, 226, 0.14);
 }
 
 .video-modal-iframe-wrapper {
@@ -137,3 +137,4 @@
   height: 100%;
   border: none;
 }
+

@@ -1,170 +1,110 @@
 /* =========================================================================
-   CREATIVE FOCUS SECTION STYLES (REPLACING CAREER TIMELINE)
+   Disciplines · an editorial list instead of three identical cards
    ========================================================================= */
 
 .creative-focus-section {
-  width: 100%;
-  max-width: var(--cMaxWidth);
-  margin: 0 auto;
-  padding: 100px clamp(16px, 4vw, 48px) 90px clamp(16px, 4vw, 48px);
-  box-sizing: border-box;
   position: relative;
   z-index: 10;
-  display: flex;
-  flex-direction: column;
-}
-
-.creative-focus-container {
   width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 96px clamp(24px, 5vw, 80px) 128px;
+  background: var(--surface-page);
 }
 
-/* Header */
 .creative-focus-header {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto 56px auto;
+  margin-bottom: 48px;
 }
 
-.creative-focus-eyebrow {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--color-ultraviolet, #7654ff);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.creative-focus-title {
-  font-size: clamp(34px, 4.5vw, 64px);
-  line-height: 1.12;
-  font-weight: 600;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  margin: 0 0 16px 0;
-}
-
-.creative-focus-title span {
-  color: #c3a0ff;
-  text-shadow: 0 0 28px rgba(118, 84, 255, 0.4);
-}
-
-.creative-focus-subtitle {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-secondary, #aaa2b8);
-  margin: 0;
-}
-
-/* 3-Card Grid */
 .creative-focus-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(16px, 2.2vw, 28px);
-}
-
-@media screen and (max-width: 1024px) {
-  .creative-focus-grid {
-    grid-template-columns: 1fr;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-}
-
-/* Focus Card */
-.creative-focus-card {
-  background: rgba(13, 10, 18, 0.85);
-  border: 1px solid rgba(118, 84, 255, 0.2);
-  border-radius: 20px;
-  padding: 32px 28px;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
+  border-top: 1px solid var(--hairline-strong);
 }
 
-.creative-focus-card:hover {
-  border-color: rgba(118, 84, 255, 0.55);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 32px rgba(118, 84, 255, 0.25), 0 0 12px rgba(255, 59, 53, 0.14);
-  transform: translateY(-4px);
-}
-
-.focus-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 22px;
+.creative-focus-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--hairline-strong);
+  transition: background-color var(--dur-fast) var(--ease);
 }
 
 .focus-number-badge {
-  font-family: monospace;
-  font-size: 16px;
-  font-weight: 700;
-  color: #e8f0ff;
-  background: linear-gradient(135deg, rgba(56, 43, 255, 0.22) 0%, rgba(118, 84, 255, 0.22) 100%);
-  border: 1px solid rgba(118, 84, 255, 0.35);
-  padding: 4px 12px;
-  border-radius: 8px;
-  letter-spacing: 0.05em;
-  box-shadow: 0 0 15px rgba(56, 43, 255, 0.25);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 32px;
+  color: var(--text-muted);
 }
 
-.focus-subtitle-tag {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #8b8098;
-  text-transform: uppercase;
+.focus-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .focus-item-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 14px 0;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.focus-subtitle-tag {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted);
 }
 
 .focus-item-desc {
-  font-size: 14px;
-  line-height: 1.65;
-  color: #a79fb0;
-  margin: 0 0 24px 0;
-  flex-grow: 1;
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text-secondary);
 }
 
-/* Tags Row */
 .focus-tags-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 6px;
+  margin-top: 6px;
 }
 
 .focus-tag {
-  font-size: 11px;
-  color: #c4b5fd;
-  background: rgba(194, 164, 255, 0.08);
-  border: 1px solid rgba(194, 164, 255, 0.16);
-  padding: 4px 10px;
-  border-radius: 6px;
-  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
 }
 
-.creative-focus-card:hover .focus-tag {
-  border-color: rgba(194, 164, 255, 0.3);
-}
-
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 1024px) {
   .creative-focus-section {
-    padding-top: 60px;
-    padding-bottom: 60px;
+    padding: 64px 20px 96px;
   }
+
   .creative-focus-card {
-    padding: 24px 20px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 8px 16px;
+    padding: 24px 0;
+  }
+
+  .focus-item-desc,
+  .focus-tags-row {
+    grid-column: 2;
+  }
+
+  .focus-item-title {
+    font-size: 20px;
+    line-height: 28px;
   }
 }
+

@@ -5,7 +5,10 @@ const About = () => {
   return (
     <div className="about-section" id="about">
       <div className="about-me">
-        <h3 className="title">{config.about.title}</h3>
+        <p className="section-marker">
+          <span className="reel-marker">01</span>About
+        </p>
+        <p className="about-lede">{config.about.headline}</p>
         <p className="para">
           {config.about.description}
         </p>

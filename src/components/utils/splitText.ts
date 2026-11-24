@@ -33,7 +33,7 @@ export default function setSplitText() {
 
     para.anim = gsap.fromTo(
       para.split.words,
-      { autoAlpha: 0, y: 80 },
+      { autoAlpha: 0, y: 12 },
       {
         autoAlpha: 1,
         scrollTrigger: {
@@ -41,10 +41,10 @@ export default function setSplitText() {
           toggleActions: ToggleAction,
           start: TriggerStart,
         },
-        duration: 1,
-        ease: "power3.out",
+        duration: 0.5,
+        ease: "expo.out",
         y: 0,
-        stagger: 0.02,
+        stagger: 0.006,
       }
     );
   });
@@ -59,7 +59,7 @@ export default function setSplitText() {
     });
     title.anim = gsap.fromTo(
       title.split.chars,
-      { autoAlpha: 0, y: 80, rotate: 10 },
+      { autoAlpha: 0, y: 16 },
       {
         autoAlpha: 1,
         scrollTrigger: {
@@ -67,11 +67,10 @@ export default function setSplitText() {
           toggleActions: ToggleAction,
           start: TriggerStart,
         },
-        duration: 0.8,
-        ease: "power2.inOut",
+        duration: 0.5,
+        ease: "expo.out",
         y: 0,
-        rotate: 0,
-        stagger: 0.03,
+        stagger: 0.015,
       }
     );
   });
