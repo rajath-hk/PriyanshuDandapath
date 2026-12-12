@@ -343,3 +343,16 @@ if (import.meta.env.PROD && !location.hostname.endsWith("github.io")) {
   import("@vercel/analytics").then((m) => m.inject());
   import("@vercel/speed-insights").then((m) => m.injectSpeedInsights());
 }
+
+// Visitor counts: Cloudflare Web Analytics, no cookies. These codes are public; each address has its own.
+const counter = {
+  "rajath-hk.github.io": "f6b1d045cd414f58a66d323e267fc6d0",
+  "priyanshu-dandapath.vercel.app": "f01714f44b41446188263d24dc49ff65",
+}[location.hostname];
+if (counter) {
+  const beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: counter, spa: false }); // menu jumps are not new page views
+  document.body.append(beacon);
+}
