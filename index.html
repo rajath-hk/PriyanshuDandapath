@@ -1,21 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PriyansArt — Video Editor, Motion Designer & AI Filmmaker</title>
-    <meta name="description" content="Portfolio of Priyanshu Dandapath (PriyansArt) — Professional Video Editor, Motion Designer & AI Filmmaker specializing in high-retention pacing, kinetic typography, docu-style storytelling, and visual alchemy." />
-    <meta name="keywords" content="PriyansArt, Priyanshu Dandapath, Video Editor, Motion Designer, AI Filmmaker, Premiere Pro, After Effects, DaVinci Resolve, Runway, Midjourney, YouTube Shorts, Retention Editing" />
+    <title>PriyansArt · Video editor, motion designer and AI filmmaker</title>
+    <meta
+      name="description"
+      content="Priyanshu Dandapath (PriyansArt) cuts short-form, long-form and AI-assisted films for creators and brands worldwide. Watch 16 films and start a project."
+    />
     <meta name="author" content="Priyanshu Dandapath" />
-    <meta name="theme-color" content="#0b080c" />
-    <meta property="og:title" content="PriyansArt — Video Editor, Motion Designer & AI Filmmaker" />
-    <meta property="og:description" content="Crafting visuals that make people stop and watch. High-retention edits, 3D motion design, and generative AI filmmaking." />
+    <meta name="theme-color" content="#1a2027" />
     <meta property="og:type" content="website" />
+    <meta property="og:title" content="PriyansArt · Video editor, motion designer and AI filmmaker" />
+    <meta property="og:description" content="Short-form, long-form and AI-assisted films cut so people keep watching to the last frame." />
+    <meta property="og:image" content="https://rajath-hk.github.io/PriyanshuDandapath/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap"
+    />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip" href="#films">Skip to all films</a>
+
+    <svg hidden>
+      <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+        <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 11v5.5M12 16.5V11M12 13.6c0-1.5 1-2.6 2.3-2.6s2.2 1 2.2 2.6v2.9" /><circle cx="8" cy="7.9" r="0.6" fill="currentColor" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7.5 8 6 8-6" />
+      </symbol>
+    </svg>
+
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <svg id="leader" aria-hidden="true"><path /><circle r="4" /></svg>
+
+    <header class="top">
+      <a class="mark" href="#open">PriyansArt</a>
+      <div class="links">
+        <a class="icon" href="https://www.instagram.com/priyansart/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram" /></svg></a>
+        <a class="icon" href="https://www.linkedin.com/in/priyanshu-dandapath-a99773300/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin" /></svg></a>
+        <a class="button small" href="mailto:artpriyans@gmail.com">Start a project</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="shot hero" id="open" data-shot>
+        <div class="panel">
+          <div class="copy">
+            <h1 class="title"><span>Priyanshu</span></h1>
+            <div class="hero-foot">
+              <p class="lede">
+                Video editor, motion designer and AI filmmaker. I cut films so people stop scrolling
+                and keep watching to the last frame.
+              </p>
+              <div class="actions">
+                <a class="button" href="#work">See the work</a>
+                <a class="button ghost" href="#films">All 16 films</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shot left" id="about" data-shot>
+        <div class="panel">
+          <div class="copy">
+            <img class="portrait" src="/portrait.webp" width="1024" height="1024" alt="Priyanshu in a dark suit and navy tie, arms crossed, looking to one side" />
+            <h2 class="title"><span>Rhythm, pacing,</span> <span>retention</span></h2>
+            <p class="lede">
+              Editing has never felt like a job to me. It's how I process stories. I turn raw footage
+              into something people feel, from fast short-form cuts and podcast highlights to
+              long-form storytelling, motion graphics and AI-assisted films.
+            </p>
+            <p>
+              Whether it's the hook of a short or the depth of a documentary, the goal stays the same:
+              hold the viewer from the first frame to the last.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shot craft" id="craft" data-shot data-anchor="front">
+        <div class="panel">
+          <div class="copy">
+            <p class="part">Front element</p>
+            <h2 class="title"><span>Short-form</span> <span>storytelling</span></h2>
+            <p class="lede">
+              Fast-paced Reels, talking-head edits and podcast highlights with deliberate pacing and a
+              clear visual hierarchy.
+            </p>
+            <p class="tags">Hooks, speed ramping, pattern interrupts, retention</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shot craft" data-shot data-anchor="iris">
+        <div class="panel">
+          <div class="copy">
+            <p class="part">Iris</p>
+            <h2 class="title"><span>Motion design</span> <span>and VFX</span></h2>
+            <p class="lede">
+              Kinetic typography, compositing, 3D elements and motion graphics that make an idea
+              visible.
+            </p>
+            <p class="tags">Kinetic type, 2D and 3D animation, compositing, brand motion</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shot craft" data-shot data-anchor="rear">
+        <div class="panel">
+          <div class="copy">
+            <p class="part">Rear group</p>
+            <h2 class="title"><span>Long-form</span> <span>and AI film</span></h2>
+            <p class="lede">
+              Case studies, podcast episodes, music videos, SaaS product videos and AI-assisted visual
+              storytelling.
+            </p>
+            <p class="tags">Video essays, multi-cam podcasts, AI workflows, sound mastering</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shot dive" data-shot aria-hidden="true"><div class="panel"></div></section>
+
+      <div id="work"></div>
+
+      <section class="shot reel" id="reel" data-shot>
+        <div class="panel">
+          <div class="copy">
+            <h2 class="title"><span>16 films</span></h2>
+            <p class="lede">11 vertical, 5 widescreen. Pick any frame to play it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="films" id="films" data-shot>
+        <div class="wrap">
+          <div class="films-head">
+            <h2 class="title"><span>All films</span></h2>
+            <div class="filters" role="group" aria-label="Filter films"></div>
+          </div>
+          <ul class="grid"></ul>
+        </div>
+
+        <section class="tools" id="tools" aria-labelledby="tools-title">
+          <div class="tools-pin">
+            <div class="tools-head">
+              <h2 class="title" id="tools-title"><span>The tools</span></h2>
+              <p class="lede">From the first cut to the final grade, and everything AI in between.</p>
+            </div>
+            <div class="tracks"><div class="lanes"></div><b class="playhead"></b></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="shot contact" id="contact" data-shot>
+        <div class="panel">
+          <div class="copy">
+            <h2 class="title"><span>Send the footage.</span> <span>I'll find the story.</span></h2>
+            <p class="lede">
+              YouTube channels, brand campaigns, motion design and short-form series, edited remotely
+              for clients anywhere.
+            </p>
+            <div class="actions">
+              <a class="button" href="mailto:artpriyans@gmail.com">artpriyans@gmail.com</a>
+              <button class="button ghost" id="copy-email" type="button">Copy email</button>
+            </div>
+            <footer>
+              <p><span id="clock"></span>Howrah, West Bengal, India</p>
+              <div class="links">
+                <a class="icon" href="https://www.instagram.com/priyansart/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram" /></svg></a>
+                <a class="icon" href="https://www.linkedin.com/in/priyanshu-dandapath-a99773300/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin" /></svg></a>
+                <a class="icon" href="mailto:artpriyans@gmail.com" aria-label="Email" title="Email"><svg aria-hidden="true"><use href="#i-mail" /></svg></a>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <filter id="glass" color-interpolation-filters="sRGB">
+        <feImage result="map" preserveAspectRatio="none" x="0" y="0" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="soft" />
+        <feDisplacementMap in="soft" in2="map" scale="64" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <nav class="dock" aria-label="Sections">
+      <b class="lit"></b>
+      <a href="#open">Home</a>
+      <a href="#about">About</a>
+      <a href="#craft">Craft</a>
+      <a href="#work">Work</a>
+      <a href="#films">Films</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <output id="readout" aria-hidden="true"></output>
+    <div id="cut" aria-hidden="true"></div>
+
+    <dialog id="player" aria-labelledby="player-title">
+      <div class="frame"></div>
+      <div class="player-bar">
+        <p id="player-title"></p>
+        <a target="_blank" rel="noopener">Open on YouTube</a>
+        <button class="button small" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

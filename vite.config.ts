@@ -1,30 +1,16 @@
+import { copyFileSync } from "node:fs";
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'three': ['three', 'three-stdlib'],
-          'react-three': ['@react-three/fiber', '@react-three/drei'],
-          'gsap': ['gsap'],
-          'vendor': ['react', 'react-dom', 'react-router-dom']
-        }
-      }
+  // Relative URLs work both at the domain root and under /PriyanshuDandapath/ on GitHub Pages.
+  base: "./",
+  build: { chunkSizeWarningLimit: 800 },
+  plugins: [
+    {
+      // GitHub Pages serves 404.html for unknown paths, so old /myworks links still open the site.
+      name: "github-pages-404",
+      apply: "build",
+      closeBundle: () => copyFileSync("dist/index.html", "dist/404.html"),
     },
-    chunkSizeWarningLimit: 1000,
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true
-      }
-    }
-  },
-  optimizeDeps: {
-    include: ['three', 'gsap', 'lenis']
-  }
+  ],
 });
